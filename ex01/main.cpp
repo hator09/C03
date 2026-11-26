@@ -1,30 +1,29 @@
-#include "ClapTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main() {
-    std::cout << "1. Constructores y Forma Canonica" << std::endl;
-    ClapTrap defaultClap;
-    ClapTrap bob("Bob");
-    ClapTrap bobCopy(bob);
-    defaultClap = bob;
-
-    std::cout << "\n2. Acciones basicas" << std::endl;
-    bob.attack("Bandit");
-    bob.takeDamage(4);
-    bob.beRepaired(2);
-
-    std::cout << "\n3. Quedarse sin energia" << std::endl;
-    ClapTrap tired("Tired");
-    for (int i = 0; i < 11; i++) {
-        tired.attack("Target");
+    std::cout << "1. Encadenamiento de construccion y destruccion" << std::endl;
+    {
+        ScavTrap temp("Temporal");
+        // Al cerrar esta llave se destruye primero ScavTrap y luego ClapTrap
     }
-    tired.beRepaired(5);
+
+    std::cout << "\n2. Forma canonica" << std::endl;
+    ScavTrap scav("Guardian");
+    ScavTrap scavCopy(scav);
+    ScavTrap scavDefault;
+    scavDefault = scav;
+
+    std::cout << "\n3. Acciones de ScavTrap (HP: 100, EP: 50, AD: 20)" << std::endl;
+    scav.attack("Bandit");
+    scav.guardGate();
+    scav.takeDamage(30);
+    scav.beRepaired(15);
 
     std::cout << "\n4. Morir e intentar actuar" << std::endl;
-    bob.takeDamage(100);
-    bob.takeDamage(5);
-    bob.attack("Bandit");
-    bob.beRepaired(5);
+    scav.takeDamage(200);
+    scav.attack("Bandit");
+    scav.beRepaired(10);
 
-    std::cout << "\n5. Destructores" << std::endl;
+    std::cout << "\n5. Destructores finales" << std::endl;
     return 0;
 }

@@ -4,7 +4,7 @@ using std::cout;
 using std::endl;
 using std::string;
 
-FragTrap::FragTrap() : ClapTrap("Default") {
+FragTrap::FragTrap() : ClapTrap() {
     _hitPoints = 100;
     _energyPoints = 100;
     _attackDamage = 30;

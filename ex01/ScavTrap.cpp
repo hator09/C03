@@ -4,7 +4,7 @@ using std::cout;
 using std::endl;
 using std::string;
 
-ScavTrap::ScavTrap() : ClapTrap("Default"){
+ScavTrap::ScavTrap() : ClapTrap(){
     _hitPoints = 100;
     _energyPoints = 50;
     _attackDamage = 20;
